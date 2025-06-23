@@ -1,6 +1,6 @@
 from methods.topicUtils.topic import Topic
 from methods.base import baseMethod
-
+import networkx as nx
 class TOPICX(baseMethod):
     def __init__(self,**kw_args):
         super().__init__("Topic_"+str(kw_args.get('regularize',False)),**kw_args)
