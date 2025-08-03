@@ -7,13 +7,13 @@ class baseMethod:
         append = self.kwargs['score_func'] if 'score_func' in self.kwargs.keys() else self.kwargs['indep_test']
         self.name_  = method+"_"+ append
         
-    def run(self,data,headers=None,pre_select=None):
+    def run(self,data,data_type=None,headers=None,pre_select=None):
         raise NotImplementedError
     
-    def timed_run(self,data,headers=None,pre_select=None,minutes=None):
+    def timed_run(self,data,data_type=None,headers=None,pre_select=None,minutes=None):
         graph = None
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
-            future = executor.submit(self.run,data,headers,pre_select)
+            future = executor.submit(self.run,data,data_type,headers,pre_select)
             try:
                 if minutes is not None:
                     graph  = future.result(timeout=minutes*60)

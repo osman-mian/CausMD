@@ -7,7 +7,7 @@ class GLOBEX(baseMethod):
         self.globe  = GreedyDagSearch(**kw_args)
         self.scm    = {}
         
-    def run(self,data,headers=None,pre_select=None):
+    def run(self,data,data_type=None,headers=None,pre_select=None):
         n,d   = data.shape
         graph = None
         try:

@@ -5,7 +5,7 @@ class GRASPX(baseMethod):
     def __init__(self,**kw_args):
         super().__init__('GRASP',**kw_args)
         
-    def run(self,data,headers=None,pre_select=None):
+    def run(self,data,data_type=None,headers=None,pre_select=None):
         n,d   = data.shape
         graph = None
         try:
