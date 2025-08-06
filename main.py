@@ -30,7 +30,8 @@ def main():
     pc_args_csq   = {'alpha':0.05 , 'indep_test':'chisq'}
     pc_args_sci   = {'alpha':0.05 , 'indep_test':'sci'}
 
-    mixed_pc_args   = {'alpha':0.05 , 'cond_indep_test':'robust_parcorr', 'mixed_cond_ind_test':'gsquared'}
+    mixed_pc_args   = {'alpha':0.05 , 'cond_indep_test':'robust_parcorr', 'disc_cond_ind_test':'gsquared',
+                       'mixed_cond_ind_test':'regressionCI'}
 
     globe_disc_args = {'alpha':3,'score_func': 'ACID','regularize':'full'}
     globe_cont_args = {'alpha':3,'score_func': 'GLOBE'}

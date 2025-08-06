@@ -15,6 +15,7 @@ class MixedTestPCMCI(PCMCI):
     def __init__(self, dataframe,
                  cond_ind_test,
                  disc_cond_ind_test=None, 
+                 mixed_cond_ind_test=None, 
                  verbosity=0):
         """
         Initializes the MixedTestPCMCI class with specific tests for discrete and continuous data.
@@ -31,8 +32,9 @@ class MixedTestPCMCI(PCMCI):
                         verbosity=verbosity)
 
         self.disc_cond_ind_test = disc_cond_ind_test
+        self.mixed_cond_ind_test = mixed_cond_ind_test
 
-        self.disc_cond_ind_test.dataframe = self.cond_ind_test.dataframe = dataframe
+        self.mixed_cond_ind_test.dataframe = self.disc_cond_ind_test.dataframe = self.cond_ind_test.dataframe = dataframe
 
     
     def _run_pcalg_test(self, graph, i, abstau, j, S, lagged_parents, max_conds_py,
@@ -78,8 +80,14 @@ class MixedTestPCMCI(PCMCI):
             (array, xyz, XYZ, data_type) = self.cond_ind_test._get_array(
                                             X=X, Y=Y, Z=Z, tau_max=tau_max)
             # Modification: select the appropriate conditional independence test if data is mixed-type or continuous
-            if np.any(data_type == True) and self.disc_cond_ind_test is not None:
+            if np.all(data_type == 1) and self.disc_cond_ind_test is not None:
                     val, pval, dependent = self.disc_cond_ind_test.run_test(X=X, Y=Y,
+                                                    Z=Z, tau_max=tau_max,
+                                                    alpha_or_thres=alpha_or_thres,
+                                                    # verbosity=self.verbosity
+                                                    )
+            elif np.any(data_type == 1) and self.mixed_cond_ind_test is not None:
+                    val, pval, dependent = self.mixed_cond_ind_test.run_test(X=X, Y=Y,
                                                     Z=Z, tau_max=tau_max,
                                                     alpha_or_thres=alpha_or_thres,
                                                     # verbosity=self.verbosity

@@ -14,14 +14,13 @@ class MixedTestPC(baseMethod):
     def __init__(self,**kw_args):
         self.kwargs = kw_args
         # super().__init__('MixedTestPC',**kw_args)
-        self.name_  = "MixedTestPC_"+ self.kwargs['cond_indep_test'] + "_" + self.kwargs['mixed_cond_ind_test']
+        self.name_  = "MixedTestPC_"+ self.kwargs['cond_indep_test'] + "_" + self.kwargs['mixed_cond_ind_test'] + "_" + self.kwargs['disc_cond_ind_test']
         if self.kwargs['cond_indep_test'] == 'robust_parcorr':
             self.cond_indep_test = RobustParCorr()
         if self.kwargs['mixed_cond_ind_test'] == 'regressionCI':
             self.mixed_cond_ind_test = RegressionCI()
-        elif self.kwargs['mixed_cond_ind_test'] == 'gsquared':
-            self.mixed_cond_ind_test = Gsquared()
-        
+        if self.kwargs['disc_cond_ind_test'] == 'gsquared':
+            self.disc_cond_ind_test = Gsquared()
         
     def run(self,data,data_type=None,headers=None,pre_select=None):
         n,d   = data.shape
@@ -33,7 +32,8 @@ class MixedTestPC(baseMethod):
         self.dataframe = pp.DataFrame(data=data, data_type=data_type, var_names=headers)
 
         pcmci = MixedTestPCMCI(dataframe=self.dataframe, cond_ind_test=self.cond_indep_test,
-                                disc_cond_ind_test=self.mixed_cond_ind_test,
+                                disc_cond_ind_test=self.disc_cond_ind_test,
+                                mixed_cond_ind_test=self.mixed_cond_ind_test,
                                 verbosity=0)
         
         results = pcmci.run_pcalg_non_timeseries_data(pc_alpha=self.kwargs['alpha'])
@@ -51,9 +51,6 @@ class MixedTestPC(baseMethod):
                 elif results['graph'][i, j] == '<--':
                     graph[j, i] = 1
 
-        print('graph ', graph)
-
-        print('results', results['graph'])
 
         # except Exception as e:
         #     print("Error running "+self.name_+": ")
@@ -66,7 +63,8 @@ class MixedTestPC(baseMethod):
         boot_samples = 2
 
         pcmci = MixedTestPCMCI(dataframe=self.dataframe, cond_ind_test=self.cond_indep_test,
-                                disc_cond_ind_test=self.mixed_cond_ind_test,
+                                mixed_cond_ind_test=self.mixed_cond_ind_test,
+                                disc_cond_ind_test=self.disc_cond_ind_test,
                                 verbosity=0)
         # Call bootstrap for the chosen method (here 'run_pcmciplus') and pass method arguments  
         results = pcmci.run_bootstrap_of(
